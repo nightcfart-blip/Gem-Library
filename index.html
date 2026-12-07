@@ -2,269 +2,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f8f6">
-  <meta name="description" content="A personal gemstone encyclopedia, comparison library and statistics explorer.">
+    <meta charset="UTF-8">
 
-  <title>Gem Library</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-  <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#09080f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>SYSTEM — Personal Progression</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="app-shell">
+    <div id="ambient-background" aria-hidden="true">
+        <div class="ambient-glow glow-one"></div>
+        <div class="ambient-glow glow-two"></div>
+        <div class="ambient-grid"></div>
+    </div>
 
-    <!-- SIDEBAR -->
+    <main id="system">
 
-    <aside class="sidebar" id="sidebar">
+        <!-- SYSTEM HEADER -->
 
-      <div class="brand">
-        <div class="brand-symbol">◇</div>
-        <div>
-          <div class="brand-name">GEM LIBRARY</div>
-          <div class="brand-subtitle">Personal Encyclopedia</div>
-        </div>
-      </div>
+        <header class="system-header">
 
-      <nav class="main-navigation" aria-label="Main navigation">
+            <div class="system-brand">
+                <span class="system-symbol">◇</span>
+                <span class="system-name">SYSTEM</span>
+            </div>
 
-        <button class="nav-button active" data-page="library">
-          <span class="nav-icon">▦</span>
-          <span>Library</span>
-        </button>
+            <div class="system-clock">
+                <span id="header-date"></span>
+                <span id="header-time"></span>
+            </div>
 
-        <button class="nav-button" data-page="compare">
-          <span class="nav-icon">⇄</span>
-          <span>Comparison</span>
-        </button>
+            <button class="icon-button"
+                    data-open="settings"
+                    aria-label="System settings">
+                ⚙
+            </button>
 
-        <button class="nav-button" data-page="relations">
-          <span class="nav-icon">◎</span>
-          <span>Relationships</span>
-        </button>
+        </header>
 
-        <button class="nav-button" data-page="statistics">
-          <span class="nav-icon">▥</span>
-          <span>Statistics</span>
-        </button>
 
-      </nav>
+        <!-- SINGLE SCREEN DASHBOARD -->
 
-      <div class="sidebar-spacer"></div>
+        <section id="dashboard" class="dashboard">
 
-      <div class="sidebar-bottom">
+            <!-- PROFILE -->
 
-        <div class="library-counter">
-          <span>Saved gemstones</span>
-          <strong id="sidebar-count">0</strong>
-        </div>
+            <article class="panel profile-panel"
+                     data-open="profile"
+                     tabindex="0"
+                     role="button">
 
-        <button class="side-action" id="export-button">
-          Export Library
-        </button>
+                <div class="panel-corner corner-tl"></div>
+                <div class="panel-corner corner-br"></div>
 
-        <button class="side-action" id="import-button">
-          Import Library
-        </button>
+                <div class="profile-layout">
 
-        <button class="side-action" id="reset-button">
-          Clear Library
-        </button>
+                    <div class="profile-main">
 
-        <div class="sidebar-note">
-          Stored locally in this browser.
-          Export backups to protect your collection.
-        </div>
+                        <div class="eyebrow">SYSTEM LEVEL</div>
 
-      </div>
+                        <div id="player-level"
+                             class="player-level">01</div>
 
-    </aside>
+                        <div id="player-title"
+                             class="player-title">
+                            The Awakening
+                        </div>
 
-    <!-- MAIN AREA -->
+                    </div>
 
-    <div class="main-shell">
+                    <div class="profile-secondary">
 
-      <header class="topbar">
+                        <div class="eyebrow">REWARD BALANCE</div>
 
-        <div class="topbar-left">
-          <span class="topbar-label">GEM LIBRARY</span>
-          <span class="topbar-separator">/</span>
-          <span id="current-page-label">Library</span>
-        </div>
+                        <div id="dashboard-balance"
+                             class="dashboard-balance">€0.00</div>
 
-        <div class="topbar-actions">
+                        <div id="dashboard-income"
+                             class="muted small">+€0.00 today</div>
 
-          <button
-            class="button button-primary"
-            id="new-gem-button">
-            + New Gemstone
-          </button>
+                        <div id="dashboard-multiplier"
+                             class="multiplier-label">×1.00 XP</div>
 
-        </div>
+                    </div>
 
-      </header>
+                </div>
 
-      <main id="main-content" class="main-content" tabindex="-1">
-      </main>
+                <div class="progress-track profile-progress">
+                    <div id="player-xp-bar"
+                         class="progress-fill"></div>
+                </div>
+
+                <div class="split small muted">
+                    <span id="player-xp-text">0 / 100 XP</span>
+                    <span id="player-xp-percent">0%</span>
+                </div>
+
+            </article>
+
+
+            <!-- CORE ATTRIBUTES -->
+
+            <article class="panel attributes-panel"
+                     data-open="attributes"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>CORE ATTRIBUTES</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-radar"
+                     class="radar-container"></div>
+
+            </article>
+
+
+            <!-- QUESTS -->
+
+            <article class="panel quests-panel"
+                     data-open="quests"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>QUEST LOG</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-quests"
+                     class="compact-content"></div>
+
+            </article>
+
+
+            <!-- SKILLS -->
+
+            <article class="panel skills-panel"
+                     data-open="skills"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>SKILLS</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-skills"
+                     class="compact-content"></div>
+
+            </article>
+
+
+            <!-- PERSONAL STATISTICS -->
+
+            <article class="panel statistics-panel"
+                     data-open="statistics"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>PERSONAL STATISTICS</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-statistics"
+                     class="compact-content"></div>
+
+            </article>
+
+
+            <!-- HABITS -->
+
+            <article class="panel habits-panel"
+                     data-open="habits"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>HABIT MATRIX</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-habits"
+                     class="compact-content"></div>
+
+            </article>
+
+
+            <!-- CALENDAR -->
+
+            <article class="panel calendar-panel"
+                     data-open="calendar"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span id="dashboard-month">CALENDAR</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-calendar"
+                     class="calendar-preview"></div>
+
+            </article>
+
+
+            <!-- STATUS EFFECTS -->
+
+            <article class="panel effects-panel"
+                     data-open="effects"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>STATUS EFFECTS</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-effects"
+                     class="compact-content"></div>
+
+            </article>
+
+
+            <!-- STREAK -->
+
+            <article class="panel streak-panel"
+                     data-open="streaks"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>STREAK</span>
+                </div>
+
+                <div class="streak-display">
+
+                    <span class="streak-symbol">♨</span>
+
+                    <strong id="dashboard-streak">0</strong>
+
+                    <span class="small muted">DAYS</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- TREASURY -->
+
+            <article class="panel treasury-panel"
+                     data-open="treasury"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>TREASURY</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-treasury"
+                     class="compact-content"></div>
+
+            </article>
+
+
+            <!-- ANALYTICS -->
+
+            <article class="panel analytics-panel"
+                     data-open="analytics"
+                     tabindex="0"
+                     role="button">
+
+                <div class="panel-heading">
+                    <span>ANALYTICS</span>
+                    <span class="expand-symbol">↗</span>
+                </div>
+
+                <div id="dashboard-analytics"
+                     class="analytics-preview"></div>
+
+            </article>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="system-footer">
+
+            <span class="online-indicator"></span>
+
+            <span>SYSTEM ONLINE</span>
+
+            <span class="footer-separator">◇</span>
+
+            <span id="save-status">LOCAL DATABASE</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- EXPANDING PANEL WINDOW -->
+
+    <div id="overlay"
+         class="overlay"
+         aria-hidden="true"
+         hidden>
+
+        <div id="overlay-backdrop"
+             class="overlay-backdrop"></div>
+
+        <section id="window"
+                 class="system-window"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="window-title">
+
+            <header class="window-header">
+
+                <div class="window-heading">
+
+                    <span class="window-symbol">◇</span>
+
+                    <h1 id="window-title">SYSTEM</h1>
+
+                </div>
+
+                <button id="window-close"
+                        class="icon-button close-button"
+                        aria-label="Close window">
+                    ×
+                </button>
+
+            </header>
+
+            <div id="window-navigation"
+                 class="window-navigation"
+                 hidden></div>
+
+            <div id="window-content"
+                 class="window-content"></div>
+
+            <footer id="window-footer"
+                    class="window-footer"
+                    hidden></footer>
+
+        </section>
 
     </div>
 
-  </div>
+
+    <!-- SECONDARY EDITOR -->
+
+    <div id="editor-overlay"
+         class="editor-overlay"
+         aria-hidden="true"
+         hidden>
+
+        <section class="editor-window"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="editor-title">
+
+            <header class="window-header">
+
+                <h2 id="editor-title">CONFIGURATION</h2>
+
+                <button id="editor-close"
+                        class="icon-button"
+                        aria-label="Close editor">
+                    ×
+                </button>
+
+            </header>
+
+            <form id="editor-form">
+
+                <div id="editor-content"
+                     class="editor-content"></div>
+
+                <footer class="editor-footer">
+
+                    <button type="button"
+                            id="editor-cancel"
+                            class="button secondary">
+                        CANCEL
+                    </button>
+
+                    <button type="submit"
+                            class="button primary">
+                        SAVE
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
 
 
-  <!-- MOBILE NAVIGATION -->
+    <!-- SYSTEM NOTIFICATIONS -->
 
-  <nav class="mobile-navigation" aria-label="Mobile navigation">
-
-    <button class="mobile-nav-button active" data-page="library">
-      <span>▦</span>
-      <small>Library</small>
-    </button>
-
-    <button class="mobile-nav-button" data-page="compare">
-      <span>⇄</span>
-      <small>Compare</small>
-    </button>
-
-    <button class="mobile-nav-button" data-page="relations">
-      <span>◎</span>
-      <small>Relations</small>
-    </button>
-
-    <button class="mobile-nav-button" data-page="statistics">
-      <span>▥</span>
-      <small>Statistics</small>
-    </button>
-
-  </nav>
+    <div id="notification-container"
+         class="notification-container"
+         aria-live="polite"></div>
 
 
-  <!-- PROFILE EDITOR -->
+    <!-- QUEST COMPLETION / LEVEL UP -->
 
-  <div id="editor-overlay" class="overlay hidden">
+    <div id="achievement-overlay"
+         class="achievement-overlay"
+         hidden>
 
-    <section
-      class="editor-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="editor-heading">
+        <div class="achievement-card">
 
-      <div class="dialog-header">
+            <div class="achievement-symbol">◇</div>
 
-        <div>
-          <div class="eyebrow">GEMSTONE PROFILE</div>
-          <h2 id="editor-heading">New Gemstone</h2>
-        </div>
+            <div id="achievement-label"
+                 class="eyebrow">SYSTEM NOTIFICATION</div>
 
-        <button
-          class="icon-button"
-          id="close-editor-button"
-          aria-label="Close editor">
-          ×
-        </button>
+            <h2 id="achievement-title"></h2>
 
-      </div>
+            <div id="achievement-details"></div>
 
-      <div class="editor-scroll">
-
-        <form id="gem-form" novalidate>
-          <div id="editor-fields"></div>
-        </form>
-
-      </div>
-
-      <div class="dialog-footer">
-
-        <div class="editor-status" id="editor-status">
-          Unsaved profile
-        </div>
-
-        <div class="dialog-footer-actions">
-
-          <button
-            type="button"
-            class="button button-secondary"
-            id="cancel-editor-button">
-            Close
-          </button>
-
-          <button
-            type="submit"
-            form="gem-form"
-            class="button button-primary"
-            id="save-gem-button">
-            Save Gemstone
-          </button>
+            <button id="achievement-dismiss"
+                    class="button primary">
+                CONFIRM
+            </button>
 
         </div>
 
-      </div>
-
-    </section>
-
-  </div>
+    </div>
 
 
-  <!-- CONFIRMATION WINDOW -->
+    <!-- BACKUP IMPORT -->
 
-  <div id="confirm-overlay" class="overlay hidden">
-
-    <section
-      class="confirm-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirm-title">
-
-      <h2 id="confirm-title">Confirm Action</h2>
-
-      <p id="confirm-message"></p>
-
-      <div class="confirm-actions">
-
-        <button
-          class="button button-secondary"
-          id="confirm-cancel">
-          Cancel
-        </button>
-
-        <button
-          class="button button-danger"
-          id="confirm-accept">
-          Confirm
-        </button>
-
-      </div>
-
-    </section>
-
-  </div>
+    <input type="file"
+           id="import-file"
+           accept=".json,application/json"
+           hidden>
 
 
-  <!-- NOTIFICATIONS -->
+    <!-- APPLICATION -->
 
-  <div
-    id="toast"
-    class="toast"
-    role="status"
-    aria-live="polite">
-  </div>
-
-
-  <!-- IMPORT INPUT -->
-
-  <input
-    type="file"
-    id="import-file"
-    accept=".json,application/json"
-    hidden>
-
-
-  <!-- JAVASCRIPT -->
-
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
 
 </body>
 </html>
