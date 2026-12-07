@@ -1,441 +1,584 @@
-
 "use strict";
 
-/* GEM LIBRARY V2 — FINAL DATA SCHEMA */
+/* =========================================================
+   SYSTEM — PERSONAL PROGRESSION INTERFACE
+   DATABASE & DEFAULT CONFIGURATION
+   data.js
+   ========================================================= */
 
-const GEM_CONFIG = {
-  storageKey: "gemLibraryV2.records",
-  draftKey: "gemLibraryV2.draft",
+(() => {
 
-  classifications: [
-    "Semi Precious", "Precious", "Organic",
-    "Minerals", "Mineraloids", "Natural Gem",
-    "Synthetic"
-  ],
+    const STORAGE_KEY = "SYSTEM_PERSONAL_PROGRESSION";
+    const VERSION = 1;
 
-  rarities: [
-    "Common", "Uncommon", "Rare", "Very Rare"
-  ],
+    const ATTRIBUTES = ["STR", "INT", "WIS", "CHA", "CON"];
 
-  mohsOptions: Array.from(
-    { length: 21 },
-    (_, index) => String(index / 2)
-  ),
+    function today() {
+        const d = new Date();
 
-  crystalSystems: [
-    "Cubic", "Tetragonal", "Hexagonal",
-    "Trigonal", "Orthorhombic",
-    "Monoclinic", "Triclinic"
-  ],
-
-  cleavages: [
-    "Perfect", "Excellent", "Good",
-    "Imperfect", "Poor", "Indistinct", "None"
-  ],
-
-  fractures: [
-    "Even", "Uneven", "Hackly",
-    "Splintery", "Fibrous", "Conchoidal"
-  ],
-
-  tenacities: [
-    "Brittle", "Malleable", "Ductile",
-    "Sectile", "Flexible", "Elastic", "Tough"
-  ],
-
-  lusters: [
-    "Adamantine", "Vitreous", "Resinous",
-    "Pearly", "Silky", "Greasy",
-    "Waxy", "Dull"
-  ],
-
-  transparencies: [
-    "Transparent", "Translucent", "Opaque"
-  ],
-
-  collectorValues: [
-    "Low", "Mediocre", "Decent",
-    "High", "Very High"
-  ],
-
-  toxicities: [
-    "Very", "Moderate", "Safe", "No"
-  ],
-
-  sections: [
-    {
-      id: "identity",
-      title: "Identity & Rarity",
-      fields: [
-        {
-          key: "name",
-          label: "Name",
-          type: "text",
-          required: true,
-          compare: false
-        },
-        {
-          key: "title",
-          label: "Title",
-          type: "text",
-          compare: false
-        },
-        {
-          key: "classifications",
-          label: "Classifications",
-          type: "multi",
-          options: "classifications",
-          wide: true
-        },
-        {
-          key: "mineralRarity",
-          label: "Mineral Rarity",
-          type: "choice",
-          options: "rarities"
-        },
-        {
-          key: "gemRarity",
-          label: "Gem Rarity",
-          type: "choice",
-          options: "rarities"
-        }
-      ]
-    },
-    {
-      id: "physical",
-      title: "Physical Properties",
-      fields: [
-        {
-          key: "mohs",
-          label: "Mohs",
-          type: "choice",
-          options: "mohsOptions",
-          numeric: true,
-          min: 0,
-          max: 10,
-          scale: 10
-        },
-        {
-          key: "crystalSystem",
-          label: "Crystal System",
-          type: "choice",
-          options: "crystalSystems"
-        },
-        {
-          key: "cleavage",
-          label: "Cleavage",
-          type: "choice",
-          options: "cleavages"
-        },
-        {
-          key: "fracture",
-          label: "Fracture",
-          type: "choice",
-          options: "fractures"
-        },
-        {
-          key: "streak",
-          label: "Streak",
-          type: "text"
-        },
-        {
-          key: "tenacity",
-          label: "Tenacity",
-          type: "choice",
-          options: "tenacities"
-        },
-        {
-          key: "luster",
-          label: "Luster",
-          type: "choice",
-          options: "lusters"
-        },
-        {
-          key: "transparency",
-          label: "Transparency",
-          type: "choice",
-          options: "transparencies"
-        },
-        {
-          key: "otherEffects",
-          label: "Other Effects",
-          type: "tags",
-          wide: true
-        }
-      ]
-    },
-    {
-      id: "origins",
-      title: "Appearance & Discovery",
-      fields: [
-        {
-          key: "colors",
-          label: "Colors",
-          type: "tags",
-          wide: true
-        },
-        {
-          key: "countries",
-          label: "Found in Which Countries",
-          type: "tags",
-          wide: true
-        },
-        {
-          key: "discoveryYear",
-          label: "Discovery Year",
-          type: "text"
-        },
-        {
-          key: "discoveryLocation",
-          label: "Discovery Location",
-          type: "text"
-        },
-        {
-          key: "discoverer",
-          label: "Discoverer",
-          type: "text"
-        },
-        {
-          key: "etymology",
-          label: "Etymology",
-          type: "textarea",
-          wide: true
-        }
-      ]
-    },
-    {
-      id: "associations",
-      title: "Stone Associations",
-      fields: [
-        {
-          key: "zodiacStone",
-          label: "Zodiac Stone",
-          type: "tags"
-        },
-        {
-          key: "planetaryStone",
-          label: "Planetary Stone",
-          type: "tags"
-        },
-        {
-          key: "birthStone",
-          label: "Birth Stone",
-          type: "tags"
-        },
-        {
-          key: "anniversaryStone",
-          label: "Anniversary Stone",
-          type: "tags"
-        }
-      ]
-    },
-    {
-      id: "symbolism",
-      title: "Symbolism & Mythology",
-      fields: [
-        {
-          key: "meaning",
-          label: "Meaning",
-          type: "tags",
-          hint: "Traditional and modern crystal beliefs",
-          wide: true
-        },
-        {
-          key: "connectedWith",
-          label: "Connected With",
-          type: "tags",
-          hint: "Gods and deities from any culture",
-          wide: true
-        }
-      ]
-    },
-    {
-      id: "value",
-      title: "Value & Safety",
-      fields: [
-        {
-          key: "priceRange",
-          label: "Price Range",
-          type: "text",
-          wide: true
-        },
-        {
-          key: "collectorValue",
-          label: "Collector Value",
-          type: "choice",
-          options: "collectorValues"
-        },
-        {
-          key: "toxic",
-          label: "Toxic?",
-          type: "choice",
-          options: "toxicities"
-        }
-      ]
-    }
-  ],
-
-  statisticsDimensions: [],
-  numericDimensions: [
-    {
-      key: "mohs",
-      label: "Mohs",
-      bins: null
-    }
-  ],
-
-  chartColors: [
-    "#8da78b", "#b9a18b", "#8a9fae",
-    "#b5a4b9", "#c2bd91", "#839e99",
-    "#a88f8d", "#a8b6a0", "#7b8f83",
-    "#b9b0a4", "#8b9cba", "#a3a187"
-  ]
-};
-
-GEM_CONFIG.fields =
-  GEM_CONFIG.sections.flatMap(
-    section => section.fields
-  );
-
-GEM_CONFIG.fieldMap =
-  Object.fromEntries(
-    GEM_CONFIG.fields.map(field => [
-      field.key, field
-    ])
-  );
-
-GEM_CONFIG.comparableFields =
-  GEM_CONFIG.fields.filter(
-    field => field.compare !== false
-  );
-
-GEM_CONFIG.statisticsDimensions =
-  GEM_CONFIG.fields
-    .filter(field => field.key !== "name")
-    .map(field => ({
-      key: field.key,
-      label: field.label
-    }));
-
-function createEmptyGem() {
-  const gem = {
-    id: "",
-    createdAt: "",
-    updatedAt: ""
-  };
-
-  for (const field of GEM_CONFIG.fields) {
-    gem[field.key] =
-      ["tags", "multi"].includes(field.type)
-        ? []
-        : "";
-  }
-
-  return gem;
-}
-
-function normalizeGem(input) {
-  const empty = createEmptyGem();
-
-  if (
-    !input ||
-    typeof input !== "object" ||
-    Array.isArray(input)
-  ) {
-    return empty;
-  }
-
-  // Preserve unknown historical properties so that
-  // editing a new profile doesn't erase old records.
-  const gem = {
-    ...empty,
-    ...input
-  };
-
-  gem.id =
-    typeof input.id === "string" ? input.id : "";
-
-  gem.createdAt =
-    typeof input.createdAt === "string"
-      ? input.createdAt : "";
-
-  gem.updatedAt =
-    typeof input.updatedAt === "string"
-      ? input.updatedAt : "";
-
-  // Historical rarity refers to gemstones, not
-  // necessarily the underlying mineral.
-  if (
-    !Object.prototype.hasOwnProperty.call(
-      input, "gemRarity"
-    ) &&
-    typeof input.rarity === "string"
-  ) {
-    gem.gemRarity = input.rarity;
-  }
-
-  if (
-    !Object.prototype.hasOwnProperty.call(
-      input, "mineralRarity"
-    )
-  ) {
-    gem.mineralRarity = "";
-  }
-
-  for (const field of GEM_CONFIG.fields) {
-    let value = gem[field.key];
-
-    if (field.type === "tags" ||
-        field.type === "multi") {
-
-      if (!Array.isArray(value)) {
-        value =
-          value === null ||
-          value === undefined ||
-          value === ""
-            ? []
-            : [value];
-      }
-
-      gem[field.key] = uniqueEntries(value);
-      continue;
+        return [
+            d.getFullYear(),
+            String(d.getMonth() + 1).padStart(2, "0"),
+            String(d.getDate()).padStart(2, "0")
+        ].join("-");
     }
 
-    if (Array.isArray(value)) {
-      gem[field.key] = uniqueEntries(value);
-    } else if (
-      value === null ||
-      value === undefined
-    ) {
-      gem[field.key] = "";
-    } else {
-      gem[field.key] = String(value);
+    function clone(value) {
+        return JSON.parse(JSON.stringify(value));
     }
-  }
 
-  return gem;
-}
+    function isObject(value) {
+        return value !== null &&
+            typeof value === "object" &&
+            !Array.isArray(value);
+    }
 
-function uniqueEntries(values) {
-  const seen = new Set();
+    function numeric(value, fallback = 0) {
+        const n = Number(value);
+        return Number.isFinite(n) ? n : fallback;
+    }
 
-  return values
-    .filter(item =>
-      item !== null && item !== undefined
-    )
-    .map(item => String(item).trim())
-    .filter(item => {
-      if (!item) return false;
 
-      const key = item.toLocaleLowerCase();
+    /* =====================================================
+       01. REWARD STRUCTURE
+       ===================================================== */
 
-      if (seen.has(key)) return false;
+    function rewards() {
+        return {
+            xp: 0,
+            money: 0,
 
-      seen.add(key);
-      return true;
+            attributes: {
+                STR: 0,
+                INT: 0,
+                WIS: 0,
+                CHA: 0,
+                CON: 0
+            },
+
+            skills: {},
+            effects: []
+        };
+    }
+
+
+    /* =====================================================
+       02. DEFAULT SETTINGS
+       ===================================================== */
+
+    function defaultSettings() {
+
+        return {
+
+            /* SYSTEM PROGRESSION */
+
+            progression: {
+                startLevel: 1,
+                baseXP: 100,
+                growth: 25,
+                curve: "linear",
+                maxLevel: 1000
+            },
+
+            /* CORE ATTRIBUTE PROGRESSION */
+
+            attributeProgression: {
+                startLevel: 1,
+                baseXP: 100,
+                growth: 15,
+                curve: "linear",
+                maxLevel: 100
+            },
+
+            /* TREASURY
+               All monetary values are stored in cents.
+               100 = 1.00 EUR.
+            */
+
+            currency: "EUR",
+
+            startingBalance: 0,
+
+            dailyLimit: 0,
+            weeklyLimit: 0,
+            monthlyLimit: 0,
+
+            moneyMultipliers: false,
+
+            /* DAILY LOGIN */
+
+            loginRewards: rewards(),
+
+            /* CONSISTENCY */
+
+            streakRule: "login",
+
+            streakMilestones: [
+                { days: 3, multiplier: 1.10 },
+                { days: 7, multiplier: 1.25 },
+                { days: 14, multiplier: 1.35 },
+                { days: 30, multiplier: 1.50 },
+                { days: 60, multiplier: 1.75 },
+                { days: 100, multiplier: 2.00 },
+                { days: 365, multiplier: 3.00 }
+            ],
+
+            /* APPEARANCE */
+
+            accent: "#b983ed",
+            animations: true,
+            compact: false
+
+        };
+    }
+
+
+    /* =====================================================
+       03. CREATE DATABASE
+       ===================================================== */
+
+    function create() {
+
+        return {
+
+            version: VERSION,
+
+            createdDate: today(),
+
+            lastKnownLevel: 1,
+
+            settings: defaultSettings(),
+
+            /* PROGRESSION HISTORY */
+
+            events: [],
+
+            /* PERSONAL STATISTICS */
+
+            statistics: [],
+
+            statLogs: {},
+
+            /* SKILL LIBRARY */
+
+            skills: [],
+
+            /* HABIT MATRIX */
+
+            habits: [],
+
+            habitLogs: {},
+
+            /* QUEST SYSTEM */
+
+            fixedTasks: [],
+
+            questPools: {
+                daily: [],
+                weekly: [],
+                side: []
+            },
+
+            batches: [],
+
+            challenges: [],
+
+            /* TITLES */
+
+            titles: [],
+
+            unlockedTitles: [],
+
+            equippedTitle: null,
+
+            /* STATUS EFFECTS */
+
+            effects: [],
+
+            activeEffects: [],
+
+            effectTriggers: [],
+
+            /* TREASURY */
+
+            transactions: [],
+
+            goals: [],
+
+            /* CHRONICLE */
+
+            loginDays: [],
+
+            notes: {}
+
+        };
+    }
+
+
+    /* =====================================================
+       04. DATABASE MERGING
+       ===================================================== */
+
+    function mergeDefaults(defaults, incoming) {
+
+        if (Array.isArray(defaults)) {
+
+            return Array.isArray(incoming)
+                ? clone(incoming)
+                : clone(defaults);
+
+        }
+
+        if (isObject(defaults)) {
+
+            const result = {};
+
+            const source = isObject(incoming)
+                ? incoming
+                : {};
+
+            for (const key of Object.keys(defaults)) {
+
+                result[key] = mergeDefaults(
+                    defaults[key],
+                    source[key]
+                );
+
+            }
+
+            for (const key of Object.keys(source)) {
+
+                if (
+                    key === "__proto__" ||
+                    key === "constructor" ||
+                    key === "prototype"
+                ) continue;
+
+                if (!Object.prototype.hasOwnProperty.call(
+                    result, key
+                )) {
+
+                    result[key] = clone(source[key]);
+
+                }
+            }
+
+            return result;
+
+        }
+
+        if (incoming === undefined) {
+            return defaults;
+        }
+
+        if (typeof defaults === "number") {
+            return numeric(incoming, defaults);
+        }
+
+        if (typeof defaults === "boolean") {
+            return typeof incoming === "boolean"
+                ? incoming
+                : defaults;
+        }
+
+        if (typeof defaults === "string") {
+            return typeof incoming === "string"
+                ? incoming
+                : defaults;
+        }
+
+        return incoming;
+    }
+
+
+    /* =====================================================
+       05. REWARD VALIDATION
+       ===================================================== */
+
+    function normalizeRewards(input) {
+
+        const result = mergeDefaults(
+            rewards(),
+            input
+        );
+
+        result.xp = Math.max(
+            0, numeric(result.xp)
+        );
+
+        result.money = Math.round(
+            Math.max(0, numeric(result.money))
+        );
+
+        for (const key of ATTRIBUTES) {
+
+            result.attributes[key] = Math.max(
+                0,
+                numeric(result.attributes[key])
+            );
+
+        }
+
+        for (const key of Object.keys(result.skills)) {
+
+            result.skills[key] = Math.max(
+                0,
+                numeric(result.skills[key])
+            );
+
+        }
+
+        return result;
+
+    }
+
+
+    /* =====================================================
+       06. DATABASE VALIDATION
+       ===================================================== */
+
+    function validate(input) {
+
+        if (!isObject(input)) return null;
+
+        if (
+            !isObject(input.settings) ||
+            !Array.isArray(input.events) ||
+            !Array.isArray(input.skills) ||
+            !Array.isArray(input.habits)
+        ) {
+
+            return null;
+
+        }
+
+        const result = mergeDefaults(
+            create(),
+            input
+        );
+
+        result.version = VERSION;
+
+        if (
+            !/^\d{4}-\d{2}-\d{2}$/.test(
+                result.createdDate
+            )
+        ) {
+
+            result.createdDate = today();
+
+        }
+
+        const settings = result.settings;
+
+        settings.currency = /^[A-Z]{3}$/.test(
+            settings.currency
+        )
+            ? settings.currency
+            : "EUR";
+
+        settings.startingBalance = Math.round(
+            numeric(settings.startingBalance)
+        );
+
+        for (const key of [
+            "dailyLimit",
+            "weeklyLimit",
+            "monthlyLimit"
+        ]) {
+
+            settings[key] = Math.max(
+                0,
+                Math.round(numeric(settings[key]))
+            );
+
+        }
+
+        settings.loginRewards = normalizeRewards(
+            settings.loginRewards
+        );
+
+        settings.streakMilestones =
+            settings.streakMilestones
+                .filter(isObject)
+                .map(m => ({
+
+                    days: Math.max(
+                        1,
+                        Math.round(numeric(m.days, 1))
+                    ),
+
+                    multiplier: Math.max(
+                        0,
+                        numeric(m.multiplier, 1)
+                    )
+
+                }))
+                .sort((a, b) => a.days - b.days);
+
+        if (!/^#[0-9a-f]{6}$/i.test(settings.accent)) {
+
+            settings.accent = "#b983ed";
+
+        }
+
+        for (const key of [
+            "progression",
+            "attributeProgression"
+        ]) {
+
+            const config = settings[key];
+
+            config.startLevel = Math.max(
+                1,
+                Math.round(numeric(config.startLevel, 1))
+            );
+
+            config.baseXP = Math.max(
+                1,
+                numeric(config.baseXP, 100)
+            );
+
+            config.growth = Math.max(
+                0,
+                numeric(config.growth, 10)
+            );
+
+            config.maxLevel = Math.max(
+                config.startLevel,
+                Math.round(numeric(config.maxLevel, 100))
+            );
+
+        }
+
+        /* Remove malformed collection entries. */
+
+        for (const key of [
+
+            "events",
+            "statistics",
+            "skills",
+            "habits",
+            "fixedTasks",
+            "batches",
+            "challenges",
+            "titles",
+            "effects",
+            "activeEffects",
+            "transactions",
+            "goals"
+
+        ]) {
+
+            result[key] = result[key].filter(isObject);
+
+        }
+
+        for (const pool of ["daily", "weekly", "side"]) {
+
+            result.questPools[pool] =
+                result.questPools[pool].filter(isObject);
+
+        }
+
+        result.loginDays = [...new Set(
+            result.loginDays.filter(
+                date => typeof date === "string" &&
+                    /^\d{4}-\d{2}-\d{2}$/.test(date)
+            )
+        )];
+
+        result.unlockedTitles = [...new Set(
+            result.unlockedTitles.filter(
+                id => typeof id === "string"
+            )
+        )];
+
+        result.lastKnownLevel = Math.max(
+            1,
+            Math.round(numeric(result.lastKnownLevel, 1))
+        );
+
+        return result;
+
+    }
+
+
+    /* =====================================================
+       07. PERSISTENT STORAGE
+       ===================================================== */
+
+    function load() {
+
+        try {
+
+            const raw = localStorage.getItem(
+                STORAGE_KEY
+            );
+
+            if (!raw) return create();
+
+            const parsed = JSON.parse(raw);
+
+            const validated = validate(parsed);
+
+            if (validated) return validated;
+
+            console.warn(
+                "SYSTEM: Invalid database structure."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "SYSTEM: Database could not be loaded.",
+                error
+            );
+
+        }
+
+        return create();
+
+    }
+
+    function save(state) {
+
+        if (!isObject(state)) {
+
+            throw new Error(
+                "SYSTEM: Invalid database."
+            );
+
+        }
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(state)
+        );
+
+        return true;
+
+    }
+
+
+    /* =====================================================
+       08. PUBLIC DATABASE INTERFACE
+       ===================================================== */
+
+    window.SystemData = Object.freeze({
+
+        version: VERSION,
+
+        storageKey: STORAGE_KEY,
+
+        create,
+
+        load,
+
+        save,
+
+        validate
+
     });
-}
 
-window.GEM_CONFIG = GEM_CONFIG;
-window.createEmptyGem = createEmptyGem;
-window.normalizeGem = normalizeGem;
+})();
